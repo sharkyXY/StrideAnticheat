@@ -1,0 +1,28 @@
+name: StrideAnticheat
+version: '${version}'
+main: com.stride.anticheat.paper.StridePlugin
+api-version: '1.21'
+folia-supported: true
+depend:
+  - packetevents
+authors:
+  - StrideTeam
+description: Clean-room prediction-based server anticheat for Paper/Folia 1.21.4+
+commands:
+  ac:
+    description: Stride Anticheat administration and moderation command
+    aliases: [stride, strideac]
+    usage: /ac <alerts|toggle|reload|status|info|logs|xray|replay|record|gui|banwave|rollback>
+permissions:
+  ac.admin:
+    description: Full administrative access to toggle modules, reload, and rollback settings
+    default: op
+  ac.mod:
+    description: Access to moderation commands (/ac info, /ac logs, /ac status)
+    default: op
+  ac.alerts:
+    description: Receive anticheat alerts and toggle /ac alerts
+    default: op
+  ac.bypass:
+    description: Bypass all anticheat checks
+    default: false

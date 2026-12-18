@@ -1,0 +1,23 @@
+[project]
+name = "stride-ml-trainer"
+version = "0.2.0"
+description = "Stride Anticheat ML dataset feature extractor, GBDT vs 1D-CNN/LSTM trainer, and ONNX exporter"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "numpy>=1.26,<2.3",
+    "scikit-learn>=1.5,<1.7",
+    "lightgbm>=4.5,<4.7",
+    "torch>=2.5,<2.7",
+    "onnx>=1.16,<1.18",
+    "skl2onnx>=1.17,<1.19",
+    "onnxmltools>=1.12,<1.14",
+    "onnxscript>=0.1,<0.3",
+    "onnxruntime>=1.19,<1.21",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stride_trainer"]

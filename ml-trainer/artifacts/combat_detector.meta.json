@@ -1,0 +1,15 @@
+{
+  "contractVersion": "stride_ml_v1",
+  "modelName": "LightGBM_GBDT",
+  "inputMode": "window_features",
+  "inputName": "float_input",
+  "outputName": "probabilities",
+  "windowSize": 20,
+  "featureCount": 18,
+  "alertThreshold": 0.78,
+  "consecutiveWindowsRequired": 3,
+  "precision": 1.0,
+  "recall": 1.0,
+  "rocAuc": 1.0,
+  "fpPerHour": 0.0
+}

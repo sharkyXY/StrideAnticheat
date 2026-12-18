@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stride.local/schemas/protocol_v1.json",
+  "title": "Stride Anticheat Panel Protocol v1 Envelope",
+  "type": "object",
+  "required": ["v", "type", "serverId", "ts", "payload"],
+  "properties": {
+    "v": { "type": "integer", "const": 1 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "auth",
+        "auth_ok",
+        "auth_error",
+        "command_result",
+        "get_settings",
+        "toggle_module",
+        "toggle_check",
+        "set_thresholds",
+        "reload",
+        "rollback",
+        "get_audit_log",
+        "get_players",
+        "get_player_profile",
+        "get_replay",
+        "ban",
+        "unban",
+        "kick",
+        "banwave_list",
+        "banwave_cancel",
+        "banwave_execute",
+        "get_stats",
+        "alert",
+        "punish",
+        "audit_entry",
+        "stats_heartbeat"
+      ]
+    },
+    "id": { "type": ["string", "null"] },
+    "serverId": { "type": "string", "minLength": 1 },
+    "ts": { "type": "integer" },
+    "payload": { "type": "object" }
+  }
+}

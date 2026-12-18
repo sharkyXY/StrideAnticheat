@@ -1,0 +1,55 @@
+{
+  "dataset": {
+    "recorded_sessions": 0,
+    "total_windows": 4320,
+    "train_windows": 3240,
+    "test_windows": 1080,
+    "legit_1h_benchmark_windows": 1801,
+    "feature_names": [
+      "mean_abs_dyaw",
+      "std_abs_dyaw",
+      "max_abs_dyaw",
+      "mean_abs_dpitch",
+      "std_abs_dpitch",
+      "mean_yaw_accel",
+      "mean_jerk",
+      "low_gcd_ratio",
+      "smooth_const_ratio",
+      "mean_fov_deg",
+      "std_fov_deg",
+      "aim_lock_ratio",
+      "zero_tick_snap_ratio",
+      "mean_click_ms",
+      "std_click_ms",
+      "click_outlier_ratio",
+      "hit_accuracy",
+      "mean_target_dist"
+    ]
+  },
+  "models": [
+    {
+      "model": "LightGBM_GBDT",
+      "threshold": 0.78,
+      "precision": 1.0,
+      "recall": 1.0,
+      "roc_auc": 1.0,
+      "fp_per_hour_single_window": 0,
+      "fp_per_hour_3win_sustained": 0
+    },
+    {
+      "model": "Conv1D_LSTM",
+      "threshold": 0.78,
+      "precision": 1.0,
+      "recall": 0.97849,
+      "roc_auc": 1.0,
+      "fp_per_hour_single_window": 0,
+      "fp_per_hour_3win_sustained": 0
+    }
+  ],
+  "selected_winner": "LightGBM_GBDT",
+  "onnx_export": {
+    "path": "artifacts\\combat_detector.onnx",
+    "input_mode": "window_features",
+    "onnx_parity_max_abs_diff": 1e-07
+  }
+}
